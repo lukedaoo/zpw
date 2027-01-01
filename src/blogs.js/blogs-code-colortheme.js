@@ -1,4 +1,5 @@
 const CODE_THEME_DEFAULT = "default";
+const CODE_THEME_FALLBACK = "gruber-darker";
 const CODE_THEME_KEY = "code-theme";
 const CODE_THEMES = [
     CODE_THEME_DEFAULT,
@@ -19,7 +20,7 @@ function setCodeTheme(name, save) {
 
 function createCodeThemeControl() {
     const saved = storageGet(CODE_THEME_KEY);
-    const current = CODE_THEMES.includes(saved) ? saved : CODE_THEME_DEFAULT;
+    const current = CODE_THEMES.includes(saved) ? saved : CODE_THEME_FALLBACK;
     setCodeTheme(current);
 
     const box = div("code-theme-control");
