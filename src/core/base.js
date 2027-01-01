@@ -58,15 +58,32 @@ const BRACKETED_CLS = Object.freeze({
 
 function bracketed(items, cls = BRACKETED_CLS) {
     const box = el("span", null, cls.BOX);
-    box.appendChild(el("span", "[ ", cls.BRACKET));
+    const open = el("span", "[ ", cls.BRACKET);
+    const close = el("span", " ]", cls.BRACKET);
+    const nodes = items.map((it) => it.node || link(it.label, it.href, it.cls));
 
-    items.forEach((it, i) => {
-        if (i) {
-            box.appendChild(el("span", "|", cls.SEP));
-        }
-        box.appendChild(it.node || link(it.label, it.href, it.cls));
-    });
+    // a bracket never wraps alone: it stays with the link next to it
+    const edge = (...parts) => {
+        const group = el("span", null, "bracket-edge");
+        group.append(...parts);
+        return group;
+    };
 
-    box.appendChild(el("span", " ]", cls.BRACKET));
+    if (!nodes.length) {
+        box.append(open, close);
+        return box;
+    }
+
+    const last = nodes.length - 1;
+    if (!last) {
+        box.appendChild(edge(open, nodes[0], close));
+        return box;
+    }
+
+    box.appendChild(edge(open, nodes[0]));
+    for (let i = 1; i < last; i++) {
+        box.append(el("span", "|", cls.SEP), nodes[i]);
+    }
+    box.append(el("span", "|", cls.SEP), edge(nodes[last], close));
     return box;
 }

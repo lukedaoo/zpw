@@ -22,6 +22,25 @@
                         ],
                     }),
                     Header({
+                        name: "Grouped links, one bracket per group",
+                        links: [
+                            [
+                                { label: "home", href: "#/" },
+                                { label: "blogs", href: "#/blogs" },
+                            ],
+                            [
+                                {
+                                    label: "email",
+                                    href: "mailto:me@example.com",
+                                },
+                                {
+                                    label: "github",
+                                    href: "https://github.com/you",
+                                },
+                            ],
+                        ],
+                    }),
+                    Header({
                         name: "Flat subtext, 4 items wrap at 3",
                         subtext: ["one", "two", "three", "four"],
                     }),

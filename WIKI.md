@@ -94,6 +94,8 @@ const FOOTER_CONTENT = { text: "Copyright by LD" };
 
 `subtext` items are joined with `·`. A flat list wraps every 3 items; a list of lists is one row per inner list.
 
+`links` is one bracket `[ a | b ]`. A list of lists is one bracket per inner list, one row each.
+
 Register in `App`: header and footer are options, not routes. They show on every page.
 
 ```js
